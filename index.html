@@ -21,9 +21,8 @@
   <main>
     <section class="hero shell" id="lookup" aria-labelledby="main-title">
       <div class="hero-copy">
-        <div class="eyebrow">من المنحل إلى برطمانك</div>
-        <h1 id="main-title">اطمئن بنفسك<br>على تشغيلة عسلك</h1>
-        <p>ابدأ بكتابة رقم التشغيلة الموجود على العبوة، وستظهر لك اقتراحات. ويمكنك اختيار النوع مباشرة.</p>
+        <h1 id="main-title">اطمئن بنفسك<br>على  عسلك</h1>
+        <p>اكتب  رقم التشغيلة الموجود على العبوة...</p>
         <form class="search" id="search-form" novalidate>
           <label for="batch-input">رقم التشغيلة</label>
           <div class="field">
@@ -33,12 +32,39 @@
           <button class="primary" type="submit">عرض تفاصيل التشغيلة</button>
           <div class="error" id="search-error" role="alert"></div>
         </form>
-        <div class="batch-picker" aria-label="التشغيلات المتاحة">
+        <!-- <div class="batch-picker" aria-label="التشغيلات المتاحة">
           <span>أو اختر التشغيلة</span>
           <div class="batch-options">
             <button type="button" data-batch="CIT-0926">عسل الموالح <bdi>CIT-0926</bdi></button>
+            <button type="button" data-batch="CIT-1226">عسل الموالح <bdi>CIT-1226</bdi></button>
             <button type="button" data-batch="CLV-0926">عسل البرسيم <bdi>CLV-0926</bdi></button>
-          </div>
+            <button type="button" data-batch="CLV-1226">عسل البرسيم <bdi>CLV-1226</bdi></button>
+            <button type="button" data-batch="BS-1226">عسل حبة البركة <bdi>BS-1226</bdi></button>
+          </div> -->
+
+<div class="batch-picker" id="batch-picker">
+
+  <div id="product-selection">
+    <span>أو اختر نوع المنتج</span>
+    <div class="batch-options" id="product-options">
+      <!-- أنواع المنتجات ستُضاف تلقائيًا بواسطة JavaScript -->
+    </div>
+  </div>
+
+  <div id="batch-selection" class="hidden">
+    <button type="button" id="back-to-products" class="back">
+      العودة لاختيار المنتج
+    </button>
+
+    <span id="selected-product-title"></span>
+
+    <div class="batch-options" id="product-batches">
+      <!-- تشغيلات المنتج المختار -->
+    </div>
+  </div>
+
+</div>
+
         </div>
       </div>
       <div class="hero-art"><img src="assets/honey.webp" width="1024" height="1365" alt="برطمان عسل ذهبي بجوار زهور الموالح" decoding="async" fetchpriority="high"></div>
@@ -72,6 +98,48 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="shell"><span>© <span id="year"></span> نَقِيّ · وضوح من أول قطرة</span><span>نتائج التحليل تخص العينات المذكورة في الشهادات</span></div></footer>
-</body>
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__intro">
+      <strong>نَقِيّ</strong>
+      <span>تابعنا </span>
+    </div>
+
+    <nav class="footer__social" aria-label="روابط نَقِيّ على السوشيال ميديا">
+      <!-- غيّر روابط example.com بروابط صفحاتك -->
+      <a href="https://www.facebook.com/profile.php?id=61591380136825" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M14 22v-8h3l.5-4H14V7.7c0-.9.3-1.7 1.7-1.7H18V2.2A23 23 0 0 0 15 2c-3.2 0-5 1.9-5 5.3V10H7v4h3v8h4Z"/>
+        </svg>
+      </a>
+
+      <a href="https://www.instagram.com/naqy_eg?fbclid=IwY2xjawWHNU1leHRuA2FlbQIxMABwZG9mBWJyaWQRMXFxdks4NjE3Vkd3OFV3aWRzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfDT7vax9N4DrWRP_PrDyxwHf0yyULSkfpMe2TStXQURAA6uEGoTBoi6PkPYQ_aem_NaSdRJHdslAm2xpChQ3q8w" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.8" cy="6.3" r="1.2"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/201032441318?text=السلام%20عليكم،%20عايز%20استفسر%20عن%20منتجات%20نقي"
+   target="_blank" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.1a8.5 8.5 0 1 1 16.4-3.4Z"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8.5 7.7c-.4-.5-.9-.5-1.4 0-.7.7-.9 1.8-.6 2.8.9 2.8 4 5.7 6.8 6.3 1 .2 2-.1 2.6-.8.4-.5.4-1 0-1.3l-2.1-1c-.3-.1-.5 0-.7.2l-.8 1c-1.3-.6-2.5-1.8-3.1-3.1l.9-.8c.2-.2.3-.4.2-.7l-1-2.1Z"/>
+        </svg>
+      </a>
+
+      <a href="https://www.tiktok.com/@naqy_eg" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M16.7 2c.3 2.5 2 4.1 4.5 4.4v3.8c-1.7 0-3.3-.5-4.5-1.4v6.6a7.1 7.1 0 1 1-7.1-7.1c.4 0 .9 0 1.3.1v3.9a3.2 3.2 0 1 0 1.9 3V2h3.9Z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <div class="footer__bottom">
+      <small>© <span id="year"></span> نَقِيّ .. الطبيعة بين ايديك</small>
+    </div>
+  </div>
+</footer></body>
 </html>
